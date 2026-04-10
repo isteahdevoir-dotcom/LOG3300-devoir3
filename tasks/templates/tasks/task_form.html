@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+    </div>
+    <div class="mb-3">
+        {{ form.due_date.label_tag }}
+        {{ form.due_date }}
+    </div>
+    <div class="mb-3 form-check">
+        {{ form.completed }}
+        {{ form.completed.label_tag }}
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
+

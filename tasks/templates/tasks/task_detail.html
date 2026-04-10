@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Détails de "{{ task.title }}"{% endblock %}
+
+{% block content %}
+<h1>{{ task.title }}</h1>
+
+<p><strong>Description :</strong> {{ task.description|default:"-" }}</p>
+<p><strong>Date d'échéance :</strong> {{ task.due_date|default:"-" }}</p>
+<p><strong>État :</strong>
+    {% if task.completed %}
+        <span class="badge bg-success">Terminé</span>
+    {% else %}
+        <span class="badge bg-warning">En cours</span>
+    {% endif %}
+</p>
+<p><strong>Créée par :</strong> {{ task.owner.username }}</p>
+
+<div class="mt-3">
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">Retour</a>
+    {% if user == task.owner %}
+        <a href="{% url 'tasks:task_update' task.pk %}" class="btn btn-primary ms-2">Modifier</a>
+        <a href="{% url 'tasks:task_delete' task.pk %}" class="btn btn-danger ms-2">Supprimer</a>
+    {% endif %}
+</div>
+{% endblock %}
